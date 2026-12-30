@@ -1,4 +1,7 @@
-vim.pack.add({ "https://github.com/ibhagwan/fzf-lua" })
+vim.pack.add({
+  { src = "https://github.com/nvim-tree/nvim-web-devicons" },
+  { src = "https://github.com/ibhagwan/fzf-lua" },
+})
 
 local fzf_lua = require("fzf-lua")
 local map = vim.keymap.set
@@ -9,7 +12,7 @@ fzf_lua.setup({
     ["--no-bold"] = true,
   },
   defaults = {
-    file_icons = false,
+    file_icons = true,
     git_icons = false,
   },
   winopts = {
