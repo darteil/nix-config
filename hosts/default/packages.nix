@@ -26,14 +26,16 @@
       gcc16
       gnumake
       wezterm
-      docker-compose
+      podman-compose
+      podman-tui
+      zip
+      unzip
 
       unstable.eza
       unstable.foot
-      unstable.lazydocker
       unstable.tree-sitter
-      unstable.throne
-      unstable.openmw
+
+      openmw
     ];
   };
 }

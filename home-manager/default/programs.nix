@@ -6,9 +6,10 @@
     gnome-bluetooth
     gnome-clocks
     gnome-tweaks
-    gnome-font-viewer
     gnome-system-monitor
     gnome-text-editor
+    gnome-terminal
+    font-manager
     nautilus
     celluloid
     decibels
@@ -16,13 +17,13 @@
     loupe
     eyedropper
     kooha
+
     shortwave
     qbittorrent
-
+    chatterino2
     figma-linux
     vivaldi
     google-chrome
-    qutebrowser
     hydrapaper
     zoom-us
     telegram-desktop
@@ -40,9 +41,6 @@
     unstable.gnomeExtensions.status-tray
 
     # fonts
-    maple-mono.truetype
-    maple-mono.NF-unhinted
-    ioskeley-mono.normal-NL
     dejavu_fonts
     nerd-fonts.ubuntu-mono
     noto-fonts
@@ -76,6 +74,15 @@
 
   programs.obs-studio = {
     enable = true;
+    package = pkgs.obs-studio.override {
+      cudaSupport = true;
+    };
+    plugins = with pkgs.obs-studio-plugins; [
+      wlrobs
+      obs-pipewire-audio-capture
+      obs-vkcapture
+      obs-move-transition
+    ];
   };
 
   programs.firefox = {
@@ -88,5 +95,14 @@
 
   programs.thunderbird = {
     enable = true;
+  };
+
+  programs.qutebrowser = {
+    enable = true;
+    extraConfig = ''
+      #c.window.hide_decoration = True;
+      c.fonts.tabs.selected = "14pt Ubuntu Mono"
+      c.tabs.padding = {'top': 5, 'bottom': 5, 'right': 0, 'left': 0}
+    '';
   };
 }

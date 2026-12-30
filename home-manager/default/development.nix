@@ -3,7 +3,7 @@
   home.packages = with pkgs; [
     pnpm
     nodejs-slim_26
-    typescript-go
+    typescript
     vscode-langservers-extracted
     nixpkgs-fmt
     bash-language-server

@@ -4,6 +4,7 @@
   nixpkgs = {
     overlays = [
       outputs.overlays.unstable-packages
+      outputs.overlays.openmw-052
       # outputs.overlays.chrome-wayland
     ];
     config = {
@@ -15,7 +16,6 @@
     ./hardware-configuration.nix
     ./nvidia.nix
     ./packages.nix
-    ./proxy-suite/zapret.nix
   ];
 
   services.xserver.enable = true;
@@ -29,14 +29,21 @@
   services.gnome.games.enable = false;
 
   virtualisation = {
-    docker = {
+    podman = {
       enable = true;
-      rootless = {
-        enable = true;
-        setSocketVariable = true;
-      };
+      defaultNetwork.settings.dns_enabled = true;
     };
   };
+
+  # virtualisation = {
+  #   docker = {
+  #     enable = true;
+  #     rootless = {
+  #       enable = true;
+  #       setSocketVariable = true;
+  #     };
+  #   };
+  # };
 
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
@@ -107,7 +114,7 @@
   users.users.${config.var.username} = {
     isNormalUser = true;
     description = "Romanov Yuri";
-    extraGroups = [ "networkmanager" "wheel" "audio" ];
+    extraGroups = [ "networkmanager" "wheel" "audio" "podman" ];
     shell = pkgs.fish;
   };
 
@@ -127,6 +134,13 @@
 
   programs.dconf = {
     enable = true;
+  };
+
+  programs.throne = {
+    enable = true;
+    tunMode = {
+      enable = true;
+    };
   };
 
   services.openssh = {

@@ -9,13 +9,16 @@
     config = {
       allowUnfree = true;
       allowUnfreePredicate = _: true;
+      permittedInsecurePackages = [
+        "qutebrowser-3.7.0"
+      ];
     };
   };
 
   imports = [
     ./fish.nix
     ./git.nix
-    ./tmux.nix
+    # ./tmux.nix
     ./programs.nix
     ./development.nix
     ./dotfiles.nix
@@ -24,9 +27,10 @@
   home = {
     username = config.var.username;
     homeDirectory = "/home/${config.var.username}";
-    stateVersion = "26.05";
+    stateVersion = "26.11";
 
     pointerCursor = {
+      enable = true;
       package = pkgs.simp1e-cursors;
       name = "Simp1e-Adw";
       size = 22;
