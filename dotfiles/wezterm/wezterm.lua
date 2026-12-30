@@ -1,6 +1,6 @@
 local wezterm = require("wezterm")
-local split_nav = require("split_nav")
-local config = {}
+local smart_splits = wezterm.plugin.require("https://github.com/smart-splits-nvim/backend-wezterm")
+local config = wezterm.config_builder()
 
 config.font = wezterm.font("UbuntuMono Nerd Font Mono")
 config.font_size = 14.0
@@ -17,6 +17,7 @@ config.window_padding = {
 
 config.disable_default_key_bindings = true
 config.leader = { key = "a", mods = "CTRL", timeout_milliseconds = 1500 }
+config.enable_kitty_keyboard = true
 
 config.keys = {
 	{ key = "=", mods = "CTRL", action = wezterm.action.IncreaseFontSize },
@@ -25,15 +26,26 @@ config.keys = {
 	{ key = "-", mods = "LEADER", action = wezterm.action({ SplitVertical = { domain = "CurrentPaneDomain" } }) },
 	{ key = "=", mods = "LEADER", action = wezterm.action({ SplitHorizontal = { domain = "CurrentPaneDomain" } }) },
 	{ key = "c", mods = "LEADER", action = wezterm.action({ SpawnTab = "CurrentPaneDomain" }) },
+	{ key = "z", mods = "LEADER", action = wezterm.action.TogglePaneZoomState },
 	-- { key = "x", mods = "LEADER", action = wezterm.action({ CloseCurrentTab = { confirm = true } }) },
 	{ key = ".", mods = "ALT", action = wezterm.action.ActivateTabRelative(1) },
 	{ key = ",", mods = "ALT", action = wezterm.action.ActivateTabRelative(-1) },
 	{ key = "Insert", mods = "SHIFT", action = wezterm.action.PasteFrom("Clipboard") },
-	split_nav("h"),
-	split_nav("j"),
-	split_nav("k"),
-	split_nav("l"),
+	{ key = "s", mods = "LEADER", action = wezterm.action.ShowLauncherArgs({ flags = "FUZZY|WORKSPACES" }) },
 }
+
+smart_splits.apply_to_config(config, {
+	direction_keys = { "h", "j", "k", "l" },
+
+	modifiers = {
+		move = "CTRL",
+		resize = "META",
+	},
+
+	at_edge = "stop",
+	block_nav_on_zoom = false,
+	log_level = "info",
+})
 
 config.inactive_pane_hsb = {
 	saturation = 0.9,
@@ -72,6 +84,30 @@ wezterm.on("format-tab-title", function(tab)
 	return {
 		{ Text = " <Tab-" .. tab.tab_index + 1 .. "> " },
 	}
+end)
+
+wezterm.on("update-status", function(window, pane)
+	local tab = pane:tab()
+	local is_zoomed = false
+
+	if tab ~= nil then
+		for _, info in ipairs(tab:panes_with_info()) do
+			if info.is_zoomed then
+				is_zoomed = true
+				break
+			end
+		end
+	end
+
+	if is_zoomed then
+		window:set_right_status(wezterm.format({
+			{ Foreground = { Color = "Orange" } },
+			{ Attribute = { Intensity = "Bold" } },
+			{ Text = " <ZOOMED> " },
+		}))
+	else
+		window:set_right_status("")
+	end
 end)
 
 return config
